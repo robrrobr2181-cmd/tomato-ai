@@ -96,6 +96,8 @@ tomato-ai/
 └── API_DOCUMENTATION.md
 ```
 
+See [Architecture](ARCHITECTURE.md) for the system design.
+
 ## 🚀 How to use
 **Admin**
 1. Sign in on the Admin page.
