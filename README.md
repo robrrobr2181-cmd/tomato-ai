@@ -15,8 +15,8 @@ Tomato AI is an LLM gateway: product teams call one API, and it routes each requ
 | API docs | https://tomato-ai-backend-xzat.onrender.com/docs |
 
 **Demo login**
-- Email: 
-- Password: 
+- Email: robrrobr1315@gmail.com
+- Password: roshanbr@1315
 
 > The free backend sleeps when idle. The first request can take about a minute.
 
