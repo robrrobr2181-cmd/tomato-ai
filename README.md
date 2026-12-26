@@ -51,16 +51,20 @@ flowchart TD
     Q --> D
 ```
 
-## ✨ Features
-- OpenAI-style chat API with streaming and tool calling
-- Routing policies, retries, automatic fallback and circuit breaker
-- Team budgets, token limits and requests-per-minute limits
-- Masking of email, phone, Aadhaar, PAN and some Hindi personal data
-- Blocked topics and JSON Schema validation with one repair attempt
-- Prompt versions and evaluations
-- Refund-resolution agent with mock orders
-- Request traces, analytics and audit log
-- A/B routing, shadow traffic and an MCP server
+## ✨ Features & Status
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| OpenAI-style chat API (`/v1/chat/completions`) with streaming & tool calling | Working | Hosted on Render |
+| Routing policies, retries, automatic fallback & circuit breaker | Working | Gemini / Groq |
+| Team budgets, token limits & requests-per-minute limits | Working | Enforced via Redis / DB |
+| Personal data masking (email, phone, Aadhaar, PAN, Hindi PII) | Working | Handled in `backend/guard.py` |
+| Blocked topics & JSON Schema validation (1 repair attempt) | Working | Handled in `backend/checks.py` |
+| Prompt versions & evaluations | Working | `registry.py` & `evals.py` |
+| Refund-resolution agent with mock orders | Working | `backend/agent.py` |
+| Request traces, analytics & audit log | Working | Queued to background worker |
+| A/B routing, shadow traffic & MCP server | Working | `mcp_server/` |
+| Semantic cache | Off | Disabled in the hosted free-tier deployment |
 
 ## 🧰 Technology
 | Part | Technology | Hosted on |
@@ -133,10 +137,22 @@ curl https://tomato-ai-backend-xzat.onrender.com/v1/chat/completions \
 - Connecting AI tools through the MCP server
 
 ## 🗄️ Setup
-Run `database/tomato_ai_setup.sql`, then the files in `database/migrations` in order. Then follow `HOSTING.md`. Keep all secrets in environment variables.
+
+1. Copy `.env.example` to `.env` and fill in your provider keys, Supabase credentials, and Redis URL (keep all secrets in environment variables—never commit `.env`).
+2. Run `database/tomato_ai_setup.sql`, then run the files in `database/migrations/` in order.
+3. Follow `HOSTING.md` for deploying the FastAPI backend/worker on Render and the dashboards on Netlify.
 
 ## ⚠️ Current limitations
 - Semantic cache is off in the hosted version.
 - Providers and models are changed through environment variables.
 - The 50 ms gateway overhead target is not met under high load.
 - This is a student/demo build on free tiers, not production ready.
+
+## 🤖 AI Usage Log
+## 🤖 AI Usage Log
+
+| Tool / Model | What it was used for | Verification / Edits |
+| --- | --- | --- |
+| [e.g., Gemini / ChatGPT / Claude] | Drafting boilerplate FastAPI routes, SQL schema, and documentation (`README.md`, `ARCHITECTURE.md`) | Reviewed, tested locally and on Render/Netlify |
+| [e.g., Cursor / GitHub Copilot] | Code completion, refactoring `guard.py` / `checks.py`, and writing test cases | Verified via `tests/` and manual curl/dashboard tests |
+
